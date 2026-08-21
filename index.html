@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Movie Diary 🎞️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#fff8f7; --paper:#fffdfb; --ink:#38272b; --muted:#8e747b;
+  --pink:#e9a8b8; --rose:#b84d68; --red:#8e3047; --cream:#f8e7df;
+  --line:#ead6d8; --shadow:0 14px 40px rgba(104,58,70,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{padding:18px 5vw;border-bottom:1px solid var(--line);background:rgba(255,253,251,.88);backdrop-filter:blur(12px);position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:700;letter-spacing:.3px}
+.brand span{color:var(--rose)}
+.top-actions{display:flex;gap:8px}
+.icon-btn,.outline-btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:9px 14px}
+.icon-btn:hover,.outline-btn:hover{background:var(--cream)}
+.hero{max-width:1250px;margin:0 auto;padding:55px 5vw 30px;display:grid;grid-template-columns:1.5fr 1fr;gap:30px;align-items:center}
+.eyebrow{color:var(--rose);font-size:12px;text-transform:uppercase;letter-spacing:3px;font-weight:700}
+h1{font-family:"Cormorant Garamond",serif;font-size:clamp(50px,7vw,88px);line-height:.88;margin:12px 0 18px}
+.hero p{color:var(--muted);max-width:580px;line-height:1.7}
+.hero-card{background:var(--red);color:white;padding:28px;border-radius:24px;box-shadow:var(--shadow);transform:rotate(1.5deg)}
+.hero-card .big{font-family:"Cormorant Garamond",serif;font-size:42px}
+.hero-card small{opacity:.8}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:25px}
+.stat{background:var(--paper);border:1px solid var(--line);padding:16px;border-radius:16px}
+.stat b{font-family:"Cormorant Garamond",serif;font-size:30px;display:block}
+.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px}
+.shell{max-width:1250px;margin:auto;padding:0 5vw 60px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0 25px}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;padding:13px 17px;border:1px solid var(--line);border-radius:999px;background:var(--paper);outline:none}
+select{padding:12px 15px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink)}
+.primary{background:var(--red);color:white;border:0;border-radius:999px;padding:12px 18px;font-weight:700}
+.primary:hover{filter:brightness(1.08)}
+.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:5px}
+.tab{border:0;background:transparent;color:var(--muted);padding:10px 14px;border-radius:999px;white-space:nowrap}
+.tab.active{background:var(--cream);color:var(--red);font-weight:700}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:30px 0 14px}
+.section-title h2{font-family:"Cormorant Garamond",serif;font-size:35px;margin:0}
+.section-title span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 5px 18px rgba(70,40,45,.05);transition:.25s;position:relative}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.poster{height:265px;background:linear-gradient(145deg,#ead1d2,#f8e9e3);position:relative;overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.poster-placeholder{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:"Cormorant Garamond",serif;font-size:30px;color:#7c4b57}
+.fav{position:absolute;right:10px;top:10px;border:0;background:rgba(255,255,255,.9);width:35px;height:35px;border-radius:50%;font-size:17px}
+.card-body{padding:13px}
+.card-title{font-family:"Cormorant Garamond",serif;font-size:23px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{font-size:11px;color:var(--muted);margin-top:3px}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.tag{background:var(--cream);color:var(--red);border-radius:999px;padding:4px 7px;font-size:10px}
+.rating{margin-top:9px;font-size:12px;color:#9b5a6c}
+.card-actions{display:flex;gap:5px;margin-top:10px}
+.mini{flex:1;border:1px solid var(--line);background:white;border-radius:9px;padding:7px;font-size:11px}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted);border:1px dashed var(--line);border-radius:20px;background:rgba(255,255,255,.45)}
+.modal-backdrop{position:fixed;inset:0;background:rgba(50,25,32,.48);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal-backdrop.show{display:flex}
+.modal{width:min(650px,100%);max-height:90vh;overflow:auto;background:var(--paper);border-radius:25px;padding:25px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.modal h2{font-family:"Cormorant Garamond",serif;font-size:35px;margin:0 0 18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:700}
+.field input,.field select,.field textarea{border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px;outline:none}
+.field textarea{min-height:100px;resize:vertical}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.close{border:0;background:transparent;font-size:24px;float:right}
+.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:white;padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:80;font-size:13px}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:35px}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;padding-top:35px}.hero-card{display:none}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .poster{height:230px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+ .brand{font-size:25px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">My Movie <span>Diary 🎀</span></div>
+  <div class="top-actions">
+    <button class="outline-btn" id="exportBtn">Export</button>
+    <button class="primary" id="addBtn">＋ Add Movie</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">your private cinema archive</div>
+    <h1>Stories I<br>never want<br>to forget.</h1>
+    <p>A cozy little home for your favorite movies, comfort watches, unfinished watchlists and tiny reviews. Everything is saved right here in your browser.</p>
+    <div class="stats">
+      <div class="stat"><b id="totalStat">0</b><span>Total Movies</span></div>
+      <div class="stat"><b id="watchedStat">0</b><span>Watched</span></div>
+      <div class="stat"><b id="favStat">0</b><span>Favorites</span></div>
+      <div class="stat"><b id="watchlistStat">0</b><span>Watchlist</span></div>
+    </div>
+  </div>
+  <div class="hero-card">
+    <small>✦ CURRENT MOOD</small>
+    <div class="big">one more movie<br>before I sleep…</div>
+    <p>Grab a blanket, make some popcorn, and press play.</p>
+  </div>
+</section>
+
+<main class="shell">
+  <div class="toolbar">
+    <div class="search"><input id="search" placeholder="Search your movie diary…"></div>
+    <select id="genre"><option value="all">All genres</option></select>
+    <select id="sort">
+      <option value="added">Recently added</option>
+      <option value="title">Title A–Z</option>
+      <option value="rating">Highest rated</option>
+      <option value="year">Newest year</option>
+    </select>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-filter="all">All Movies</button>
+    <button class="tab" data-filter="watched">Watched ✓</button>
+    <button class="tab" data-filter="watchlist">Watchlist ♡</button>
+    <button class="tab" data-filter="favorites">Favorites ★</button>
+  </div>
+
+  <div class="section-title">
+    <h2 id="sectionTitle">My collection</h2>
+    <span id="countText">0 movies</span>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>Made for movie nights ♡ &nbsp;•&nbsp; Your library is stored locally on this device.</footer>
+
+<div class="modal-backdrop" id="modal">
+  <div class="modal">
+    <button class="close" id="closeModal">×</button>
+    <h2 id="modalTitle">Add a movie</h2>
+    <form id="movieForm">
+      <input type="hidden" id="movieId">
+      <div class="form-grid">
+        <div class="field"><label>Movie title</label><input id="title" required placeholder="e.g. Clueless"></div>
+        <div class="field"><label>Year</label><input id="year" type="number" min="1888" max="2100" placeholder="1995"></div>
+        <div class="field"><label>Genre</label>
+          <select id="movieGenre">
+            <option>Romance</option><option>Comedy</option><option>Drama</option><option>Action</option>
+            <option>Adventure</option><option>Fantasy</option><option>Horror</option><option>Thriller</option>
+            <option>Mystery</option><option>Sci-Fi</option><option>Animation</option><option>Musical</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field"><label>Your rating / 10</label><input id="rating" type="number" min="0" max="10" step="0.5" placeholder="9.5"></div>
+        <div class="field full"><label>Poster image URL (optional)</label><input id="poster" placeholder="https://…"></div>
+        <div class="field"><label>Status</label>
+          <select id="status"><option value="watchlist">Watchlist</option><option value="watched">Watched</option></select>
+        </div>
+        <div class="field"><label>Favorite?</label>
+          <select id="favorite"><option value="false">Not yet</option><option value="true">Yes ★</option></select>
+        </div>
+        <div class="field full"><label>Your note / mini review</label><textarea id="note" placeholder="What did you think? Favorite scene? Comfort movie?"></textarea></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="outline-btn" id="cancelBtn">Cancel</button>
+        <button class="primary" type="submit">Save movie ♡</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = "myMovieDiary_v1";
+let movies = JSON.parse(localStorage.getItem(KEY) || "[]");
+let currentFilter = "all";
+let editingId = null;
+
+const starter = [
+ {id:crypto.randomUUID(),title:"Clueless",year:1995,genre:"Comedy",rating:9.5,poster:"",status:"watched",favorite:true,note:"A forever comfort movie. 🎀",added:Date.now()-5000},
+ {id:crypto.randomUUID(),title:"The Princess Diaries",year:2001,genre:"Comedy",rating:9,poster:"",status:"watched",favorite:true,note:"Royal makeover + cozy vibes.",added:Date.now()-4000},
+ {id:crypto.randomUUID(),title:"10 Things I Hate About You",year:1999,genre:"Romance",rating:9.5,poster:"",status:"watchlist",favorite:false,note:"Need to watch!",added:Date.now()-3000}
+];
+if(!movies.length){movies=starter; save();}
+
+function save(){localStorage.setItem(KEY,JSON.stringify(movies));}
+function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800);}
+
+function updateGenres(){
+ const select=document.getElementById("genre"), old=select.value;
+ const genres=[...new Set(movies.map(m=>m.genre).filter(Boolean))].sort();
+ select.innerHTML='<option value="all">All genres</option>'+genres.map(g=>`<option>${esc(g)}</option>`).join("");
+ select.value=genres.includes(old)?old:"all";
+}
+function render(){
+ updateGenres();
+ const q=document.getElementById("search").value.toLowerCase().trim();
+ const genre=document.getElementById("genre").value;
+ const sort=document.getElementById("sort").value;
+ let list=movies.filter(m=>{
+   const matchesQ=[m.title,m.genre,m.note].join(" ").toLowerCase().includes(q);
+   const matchesGenre=genre==="all"||m.genre===genre;
+   const matchesFilter=currentFilter==="all" ||
+     (currentFilter==="watched"&&m.status==="watched") ||
+     (currentFilter==="watchlist"&&m.status==="watchlist") ||
+     (currentFilter==="favorites"&&m.favorite);
+   return matchesQ&&matchesGenre&&matchesFilter;
+ });
+ list.sort((a,b)=>sort==="title"?a.title.localeCompare(b.title):sort==="rating"?(b.rating||0)-(a.rating||0):sort==="year"?(b.year||0)-(a.year||0):b.added-a.added);
+ document.getElementById("grid").innerHTML=list.length?list.map(card).join(""):`<div class="empty">No movies here yet ♡<br><br>Add one and start building your little cinema.</div>`;
+ document.getElementById("countText").textContent=`${list.length} movie${list.length===1?"":"s"}`;
+ document.getElementById("totalStat").textContent=movies.length;
+ document.getElementById("watchedStat").textContent=movies.filter(m=>m.status==="watched").length;
+ document.getElementById("favStat").textContent=movies.filter(m=>m.favorite).length;
+ document.getElementById("watchlistStat").textContent=movies.filter(m=>m.status==="watchlist").length;
+ const titles={all:"My collection",watched:"Watched movies",watchlist:"My watchlist",favorites:"My favorites"};
+ document.getElementById("sectionTitle").textContent=titles[currentFilter];
+}
+function card(m){
+ const poster=m.poster?`<img src="${esc(m.poster)}" alt="${esc(m.title)} poster" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`:"";
+ return `<article class="card">
+   <div class="poster">${poster}<div class="poster-placeholder" ${m.poster?'style="display:none"':''}>${esc(m.title)}</div>
+   <button class="fav" title="Toggle favorite" onclick="toggleFav('${m.id}')">${m.favorite?"★":"♡"}</button></div>
+   <div class="card-body">
+     <div class="card-title" title="${esc(m.title)}">${esc(m.title)}</div>
+     <div class="meta">${m.year||"Year unknown"} · ${esc(m.genre)}</div>
+     <div class="tags"><span class="tag">${m.status==="watched"?"✓ Watched":"♡ Watchlist"}</span></div>
+     ${m.rating!==""&&m.rating!=null?`<div class="rating">★ ${m.rating}/10</div>`:""}
+     ${m.note?`<div class="meta" style="margin-top:8px;line-height:1.4">${esc(m.note)}</div>`:""}
+     <div class="card-actions"><button class="mini" onclick="editMovie('${m.id}')">Edit</button><button class="mini" onclick="deleteMovie('${m.id}')">Delete</button></div>
+   </div>
+ </article>`;
+}
+function openModal(m=null){
+ document.getElementById("modal").classList.add("show");
+ document.getElementById("modalTitle").textContent=m?"Edit movie":"Add a movie";
+ document.getElementById("movieId").value=m?.id||"";
+ document.getElementById("title").value=m?.title||"";
+ document.getElementById("year").value=m?.year||"";
+ document.getElementById("movieGenre").value=m?.genre||"Romance";
+ document.getElementById("rating").value=m?.rating??"";
+ document.getElementById("poster").value=m?.poster||"";
+ document.getElementById("status").value=m?.status||"watchlist";
+ document.getElementById("favorite").value=String(m?.favorite||false);
+ document.getElementById("note").value=m?.note||"";
+ editingId=m?.id||null;
+}
+function closeModal(){document.getElementById("modal").classList.remove("show");editingId=null;document.getElementById("movieForm").reset();}
+function toggleFav(id){const m=movies.find(x=>x.id===id);if(m){m.favorite=!m.favorite;save();render();toast(m.favorite?"Added to favorites ★":"Removed from favorites");}}
+function editMovie(id){openModal(movies.find(m=>m.id===id));}
+function deleteMovie(id){if(confirm("Delete this movie from your diary?")){movies=movies.filter(m=>m.id!==id);save();render();toast("Movie removed");}}
+document.getElementById("movieForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const data={title:document.getElementById("title").value.trim(),year:Number(document.getElementById("year").value)||"",genre:document.getElementById("movieGenre").value,rating:document.getElementById("rating").value===""?"":Number(document.getElementById("rating").value),poster:document.getElementById("poster").value.trim(),status:document.getElementById("status").value,favorite:document.getElementById("favorite").value==="true",note:document.getElementById("note").value.trim()};
+ if(editingId){const i=movies.findIndex(m=>m.id===editingId);movies[i]={...movies[i],...data};toast("Movie updated ♡");}
+ else{movies.unshift({id:crypto.randomUUID(),...data,added:Date.now()});toast("Movie added ♡");}
+ save();closeModal();render();
+});
+document.getElementById("addBtn").onclick=()=>openModal();
+document.getElementById("closeModal").onclick=closeModal;
+document.getElementById("cancelBtn").onclick=closeModal;
+document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+document.getElementById("search").oninput=render;
+document.getElementById("genre").onchange=render;
+document.getElementById("sort").onchange=render;
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");currentFilter=b.dataset.filter;render()});
+
+document.getElementById("exportBtn").onclick=()=>{
+ const blob=new Blob([JSON.stringify(movies,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-movie-diary.json";a.click();URL.revokeObjectURL(a.href);toast("Library exported");
+};
+render();
+</script>
+</body>
+</html>
